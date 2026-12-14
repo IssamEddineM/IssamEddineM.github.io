@@ -134,6 +134,11 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
 @media (max-width:820px){.chart{grid-template-columns:1fr}}
 @media (min-width:821px){.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.sec{grid-template-columns:1fr;padding-block:2.2rem}.shots{grid-template-columns:1fr}}
+.gh{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.gh .ghbox{display:grid;gap:1rem;justify-items:start}
+.gh .ghbox p{margin:0;max-width:44rem}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover{filter:brightness(.95)}
 </style>
 </head>
 <body>
@@ -188,6 +193,15 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
     <ul class="det">
       <li><b>Libraries.</b> <span>Python with Pandas for data processing, Matplotlib and Seaborn for visualization.</span></li><li><b>Data loading.</b> <span>The students performance CSV file is loaded into a Pandas DataFrame: 1,000 students described by 8 columns (gender, race/ethnicity, parental level of education, lunch, test preparation course, and math, reading and writing scores). The first rows are displayed to explore the data.</span></li><li><b>Structure check.</b> <span>Data types and non-null counts of every column are checked.</span></li><li><b>Data quality checks.</b> <span>Empty values (none in any column), duplicated rows (none) and unique values per column are counted, so no cleaning of missing data was needed.</span></li><li><b>Categories.</b> <span>The unique values of the parental education column are displayed (six levels, from some high school to master&rsquo;s degree) and the column names are verified.</span></li><li><b>Column names.</b> <span>Columns with spaces and special characters are renamed: race, parent_educ, test_prep_course, math_score, reading_score and writing_score.</span></li><li><b>Descriptive statistics.</b> <span>Descriptive statistics of the three scores (mean, standard deviation, minimum, quartiles, maximum) are calculated: averages of 66.089 in Math, 69.169 in Reading and 68.054 in Writing.</span></li><li><b>Full marks.</b> <span>The number of students with a score of 100 is calculated for each subject: 17 in Reading, 14 in Writing and 7 in Math.</span></li><li><b>Pass indicators.</b> <span>With a pass grade of 50, three new columns (pass_math, pass_reading and pass_writing) indicate with yes or no whether each student passes each subject, and the first rows are displayed to verify the result.</span></li><li><b>Pass statistics.</b> <span>Passing and failing students are counted per subject: 865 and 135 in Math, 910 and 90 in Reading, 886 and 114 in Writing.</span></li><li><b>Averages.</b> <span>The average score of each subject is calculated and displayed on the histograms.</span></li><li><b>Aggregations.</b> <span>Data prepared for the charts: score distributions, pass counts by gender, shares by gender, ethnic group, lunch, preparation course and parent education, and score distributions by gender and by parent education.</span></li>
     </ul>
+  </section>
+
+  <section class="sec gh" id="github" aria-labelledby="h-github">
+    <h2 id="h-github"><small>05</small>Source code</h2>
+    <div class="ghbox">
+      <p class="lead">The complete project is available on GitHub.</p>
+      <p>The Jupyter notebook, with the full data preparation code and the 5 charts of this analysis, is published in my <strong>Data Analysis</strong> repository.</p>
+      <a class="btn gold" href="https://github.com/IssamEddineM/Data-Analysis/tree/main/students-performance-analysis-python" target="_blank" rel="noopener" aria-label="View the project on GitHub (opens in a new tab)">View the project on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <div class="cta"><a class="btn more" href="../">← Back to Portfolio</a></div>
