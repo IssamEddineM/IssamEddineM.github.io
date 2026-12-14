@@ -134,6 +134,11 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
 @media (max-width:820px){.chart{grid-template-columns:1fr}}
 @media (min-width:821px){.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.sec{grid-template-columns:1fr;padding-block:2.2rem}.shots{grid-template-columns:1fr}}
+.gh{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.gh .ghbox{display:grid;gap:1rem;justify-items:start}
+.gh .ghbox p{margin:0;max-width:44rem}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover{filter:brightness(.95)}
 </style>
 </head>
 <body>
@@ -188,6 +193,15 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
     <ul class="det">
       <li><b>Libraries.</b> <span>Python with Pandas for data processing, Matplotlib and Seaborn for visualization.</span></li><li><b>Data loading.</b> <span>The car sales CSV file is loaded into a Pandas DataFrame: 9,576 sales described by 10 columns (car maker, price, body type, mileage, engine volume, engine type, registration, year, model and drive type). The first rows are displayed to explore the data.</span></li><li><b>Structure check.</b> <span>Data types and non-null counts of every column are checked with the DataFrame info.</span></li><li><b>Missing values.</b> <span>Empty values are counted and measured per column: 434 in engine volume (4.5%) and 511 in drive type (5.3%), none in the other columns.</span></li><li><b>Descriptive statistics.</b> <span>Descriptive statistics of the numeric columns (count, mean, standard deviation, minimum, quartiles, maximum) reveal anomalies: a minimum price of 0, a minimum mileage of 0 and cars dating back to 1953.</span></li><li><b>Zero values.</b> <span>Zero values are counted explicitly: 267 sales with a price of 0 and 348 sales with a mileage of 0.</span></li><li><b>Column names.</b> <span>All column names are converted to lowercase and the data types are checked again.</span></li><li><b>Drive type.</b> <span>The 511 empty drive values are replaced by the label &ldquo;UnSpecified&rdquo;, and the list of unique values is displayed to validate the result (full, rear, front, UnSpecified).</span></li><li><b>Engine volume.</b> <span>The 434 empty engine volume values are replaced by the average engine volume.</span></li><li><b>Price.</b> <span>The 267 prices equal to 0 are replaced by the average price, so that they no longer distort the totals and averages.</span></li><li><b>Mileage level.</b> <span>A new column classifies each car as &ldquo;high mileage&rdquo; or &ldquo;low mileage&rdquo; compared with the average mileage of the data set, and the first rows are displayed to verify it.</span></li><li><b>Currency formatting.</b> <span>A function formats the chart axes as currency, in thousands ($K) or millions ($M) of dollars.</span></li><li><b>Aggregations and filters.</b> <span>Data prepared for the charts: sales counts by value, revenue totals by car maker and by year, top 20 rankings, filters on Volkswagen and Mercedes-Benz sales, and a filter on the last 20 years of data.</span></li>
     </ul>
+  </section>
+
+  <section class="sec gh" id="github" aria-labelledby="h-github">
+    <h2 id="h-github"><small>05</small>Source code</h2>
+    <div class="ghbox">
+      <p class="lead">The complete project is available on GitHub.</p>
+      <p>The Jupyter notebook, with the full data preparation code and the 14 charts of this analysis, is published in my <strong>Data Analysis</strong> repository.</p>
+      <a class="btn gold" href="https://github.com/IssamEddineM/Data-Analysis/tree/main/car-sales-analysis-python" target="_blank" rel="noopener" aria-label="View the project on GitHub (opens in a new tab)">View the project on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <div class="cta"><a class="btn more" href="../">← Back to Portfolio</a></div>
