@@ -134,6 +134,11 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
 @media (max-width:820px){.chart{grid-template-columns:1fr}}
 @media (min-width:821px){.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.sec{grid-template-columns:1fr;padding-block:2.2rem}.shots{grid-template-columns:1fr}}
+.gh{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.gh .ghbox{display:grid;gap:1rem;justify-items:start}
+.gh .ghbox p{margin:0;max-width:44rem}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover{filter:brightness(.95)}
 </style>
 </head>
 <body>
@@ -188,6 +193,15 @@ h1.title.sm{font-size:clamp(2rem,5vw,3.2rem);max-width:22ch;text-wrap:balance}
     <ul class="det">
       <li><b>Libraries.</b> <span>Python with Pandas for data processing, Matplotlib and Seaborn for visualization.</span></li><li><b>Loading the monthly files.</b> <span>The twelve monthly sales CSV files of 2019 (January to December) are read into twelve DataFrames.</span></li><li><b>Consolidation.</b> <span>The twelve DataFrames are concatenated into a single one of 186,850 rows and 6 columns: order ID, product, quantity ordered, unit price, order date and purchase address.</span></li><li><b>Structure check.</b> <span>Data types and non-null counts are checked: all the columns are still text at this stage.</span></li><li><b>Data quality profiling.</b> <span>Empty values (545 per column), duplicated rows (1,162) and unique values per column are counted, and the product list is displayed to verify it. It reveals the 19 real products, plus a value &ldquo;Product&rdquo; that comes from a repeated header.</span></li><li><b>Column names.</b> <span>Column names are converted to lowercase, then renamed with underscores instead of spaces (order_id, quantity_ordered, price_each, order_date, purchase_address).</span></li><li><b>Empty rows.</b> <span>The 545 rows with empty values (about 0.3% of the data) are removed.</span></li><li><b>Repeated headers.</b> <span>Incorrect values in the quantity, price and date columns are detected: 355 rows are repeated header lines (&ldquo;Quantity Ordered&rdquo;, &ldquo;Price Each&rdquo;, &ldquo;Order Date&rdquo;). Because they are very few, they are deleted.</span></li><li><b>Data types.</b> <span>The quantity column is converted to integer, the price column to decimal, and the order date to a date and time.</span></li><li><b>Date features.</b> <span>Four columns are extracted from the order date: month number, month name, day and hour.</span></li><li><b>City.</b> <span>A city column is extracted from the purchase address, with its state, for example &ldquo;San Francisco (CA)&rdquo;. It separates the two Portland cities (OR and ME).</span></li><li><b>Sales.</b> <span>A sales column is calculated as quantity ordered multiplied by unit price, and a sample is displayed to verify the result.</span></li><li><b>Currency formatting.</b> <span>A function formats the chart axes as currency, in thousands ($K) or millions ($M) of dollars.</span></li><li><b>Aggregations and filters.</b> <span>Data prepared for the charts: sales totals by month, by hour, by city and by product, December sales by day, ordered quantities by product, and a filter on San Francisco sales.</span></li>
     </ul>
+  </section>
+
+  <section class="sec gh" id="github" aria-labelledby="h-github">
+    <h2 id="h-github"><small>05</small>Source code</h2>
+    <div class="ghbox">
+      <p class="lead">The complete project is available on GitHub.</p>
+      <p>The Jupyter notebook, with the full data preparation code and the 8 charts of this analysis, is published in my <strong>Data Analysis</strong> repository.</p>
+      <a class="btn gold" href="https://github.com/IssamEddineM/Data-Analysis/tree/main/eshop-sales-analysis-python" target="_blank" rel="noopener" aria-label="View the project on GitHub (opens in a new tab)">View the project on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <div class="cta"><a class="btn more" href="../">← Back to Portfolio</a></div>
